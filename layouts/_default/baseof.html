@@ -16,11 +16,25 @@
     <!-- <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/water.css@2/out/dark.min.css"> -->
     <!-- <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/water.css@2/out/light.min.css"> -->
     <!-- <link rel="stylesheet" href="https://unpkg.com/mvp.css"> -->
-    <link rel="stylesheet" href="/css/matcha.css">
+    <!-- style sheet: blockbuster (junk.tomhummel.com/styles/blockbuster/) -->
+    <link rel="stylesheet" href="https://junk.tomhummel.com/styles/blockbuster/blockbuster.css">
+    <style>
+      /* glue for plain Hugo/markdown output, built from blockbuster tokens */
+      .bb-page { max-width: 60rem; margin: 0 auto; padding: clamp(1rem, 4vw, 2rem); }
+      .bb-page :is(h1, h2, h3) { margin-top: 1.5em; }
+      .bb-page > h1:first-child, .bb-page > h2:first-child { margin-top: 0; }
+      .bb-page blockquote { margin: 1.5rem 0; padding: 0.75rem 1.25rem; border-left: 0.4rem solid var(--bb-gold); background: var(--bb-surface); border-radius: var(--bb-radius); }
+      .bb-page table { border-collapse: collapse; width: 100%; margin: 1rem 0; background: var(--bb-surface); }
+      .bb-page th, .bb-page td { padding: 0.5rem 0.8rem; text-align: left; border: 1px solid var(--bb-line); }
+      .bb-page th { background: var(--bb-blue); color: var(--bb-on-blue); font-size: 0.8rem; text-transform: uppercase; letter-spacing: var(--bb-track-label); }
+      .bb-page tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--bb-blue) 7%, var(--bb-surface)); }
+      .bb-page pre { overflow-x: auto; padding: 1rem; background: var(--bb-surface); border: 1px solid var(--bb-line); border-radius: var(--bb-radius); }
+      .bb-page .tags { margin: 0.5rem 0; }
+    </style>
   </head>
 
-  <body>
-    <div>
+  <body class="bb">
+    <div class="bb-page">
     {{ block "main" . }}
     {{ end }}
     </div>
