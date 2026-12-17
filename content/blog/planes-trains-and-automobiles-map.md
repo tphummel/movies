@@ -26,11 +26,11 @@ map:
       lon: -90.1994
       how: "automobile"
       text: "The rental car lot, and the car that doesn't survive the trip."
-    - name: "Chicago, Illinois"
-      lat: 41.8781
-      lon: -87.6298
+    - name: "LaSalle/Van Buren, Chicago"
+      lat: 41.8768
+      lon: -87.6317
       how: "train"
-      text: "Home, on the El, in time for Thanksgiving dinner."
+      text: "The El stop in the Loop where Neal and Del say goodbye."
 ---
 Neal Page just wants to get from New York to Chicago for Thanksgiving. Here is how far off course he gets, stop by stop, with Del Griffith along for all of it.
 
