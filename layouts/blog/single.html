@@ -1,0 +1,43 @@
+{{ define "main" }}
+
+<h1>{{ .Title }}</h1>
+<p>{{ partial "breadcrumb.html" . }} {{ partial "tag-list.html" . }}</p>
+<p><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+
+{{ with .Params.map }}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<div id="map" style="height: 26rem; border-radius: var(--bb-radius); border: 1px solid var(--bb-line);"></div>
+{{ with .note }}<p><small>{{ . }}</small></p>{{ end }}
+<script id="map-data" type="application/json">{{ .stops | jsonify | safeJS }}</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const stops = JSON.parse(document.getElementById('map-data').textContent);
+  const colors = { plane: '#1d6fd1', train: '#c0392b', automobile: '#2e8b57' };
+  const map = L.map('map');
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  // each leg takes the mode of the stop it arrives at
+  for (let i = 1; i < stops.length; i++) {
+    L.polyline([[stops[i-1].lat, stops[i-1].lon], [stops[i].lat, stops[i].lon]],
+      { color: colors[stops[i].how] || '#555', weight: 4, dashArray: '8 8' }).addTo(map);
+  }
+  stops.forEach((s, i) => {
+    L.circleMarker([s.lat, s.lon], { radius: 9, color: '#222', weight: 2,
+      fillColor: colors[s.how] || '#555', fillOpacity: 1 })
+      .bindPopup('<strong>' + (i + 1) + '. ' + s.name + '</strong><br>' + s.text).addTo(map);
+  });
+  map.fitBounds(stops.map(s => [s.lat, s.lon]), { padding: [30, 30] });
+</script>
+<p><small>Legs: <span style="color:#1d6fd1">&#9632;</span> plane &nbsp; <span style="color:#c0392b">&#9632;</span> train &nbsp; <span style="color:#2e8b57">&#9632;</span> automobile</small></p>
+{{ end }}
+
+{{ .Content }}
+
+{{ with .Params.map }}
+<ol>
+  {{ range .stops }}<li><strong>{{ .name }}</strong>: {{ .text }}</li>{{ end }}
+</ol>
+{{ end }}
+
+{{ end }}
