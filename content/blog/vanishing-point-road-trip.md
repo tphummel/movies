@@ -1,5 +1,5 @@
 ---
-title: "Vanishing Point Road Trip"
+title: "Vanishing Point Map"
 date: 2026-07-20T09:00:00-07:00
 draft: false
 toc: false
