@@ -9,7 +9,6 @@
 <div id="map" style="height: 26rem; border-radius: var(--bb-radius); border: 1px solid var(--bb-line);"></div>
 {{ with .note }}<p><small>{{ . }}</small></p>{{ end }}
 <script id="map-data" type="application/json">{{ .stops | jsonify | safeJS }}</script>
-<script id="map-filming" type="application/json">{{ (.filming | default slice) | jsonify | safeJS }}</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
   const stops = JSON.parse(document.getElementById('map-data').textContent);
@@ -28,16 +27,9 @@
       fillColor: colors[s.how] || '#555', fillOpacity: 1 })
       .bindPopup('<strong>' + (i + 1) + '. ' + s.name + '</strong><br>' + s.text).addTo(map);
   });
-  // optional: where it was actually filmed, small gray pins with no route
-  const filming = JSON.parse(document.getElementById('map-filming').textContent);
-  filming.forEach(f => {
-    L.circleMarker([f.lat, f.lon], { radius: 5, color: '#444', weight: 1,
-      fillColor: '#999', fillOpacity: 0.9 })
-      .bindPopup('<strong>' + f.name + '</strong> (filmed here)<br>' + f.text).addTo(map);
-  });
   map.fitBounds(stops.map(s => [s.lat, s.lon]), { padding: [30, 30] });
 </script>
-<p><small>Legs: <span style="color:#1d6fd1">&#9632;</span> plane &nbsp; <span style="color:#c0392b">&#9632;</span> train &nbsp; <span style="color:#2e8b57">&#9632;</span> automobile{{ if .filming }} &nbsp; <span style="color:#999">&#9679;</span> filming location{{ end }}</small></p>
+<p><small>Legs: <span style="color:#1d6fd1">&#9632;</span> plane &nbsp; <span style="color:#c0392b">&#9632;</span> train &nbsp; <span style="color:#2e8b57">&#9632;</span> automobile</small></p>
 {{ end }}
 
 {{ .Content }}
@@ -46,12 +38,6 @@
 <ol>
   {{ range .stops }}<li><strong>{{ .name }}</strong>: {{ .text }}</li>{{ end }}
 </ol>
-{{ with .filming }}
-<h2>Where it was filmed</h2>
-<ul>
-  {{ range . }}<li><strong>{{ .name }}</strong>: {{ .text }}</li>{{ end }}
-</ul>
-{{ end }}
 {{ end }}
 
 {{ end }}
