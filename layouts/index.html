@@ -91,6 +91,19 @@
   <li>🎰 <a href="/random/year">Go to a random release year</a></li>
 </ul>
 
+{{ with $.Site.GetPage "/blog" }}
+<h2>Blog</h2>
+<ul>
+  {{ range first 5 .Pages.ByDate.Reverse }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <small>{{ .Date.Format "Jan 2, 2006" }}</small>
+    </li>
+  {{ end }}
+</ul>
+<p><a href="{{ .RelPermalink }}">All blog posts</a></p>
+{{ end }}
+
 <p>
   <small>
     <a href="{{ $.Site.Params.github_repo }}">github</a> |
